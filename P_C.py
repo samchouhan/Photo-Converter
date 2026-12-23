@@ -2,6 +2,35 @@
 import cv2
 import numpy as np
 
+# 7. Ghibli-inspired Painting Effect
+def make_ghibli(image):
+
+    # Create a smooth painterly effect
+    smooth = cv2.stylization(
+        image,
+        sigma_s=60,
+        sigma_r=0.35
+    )
+
+    # Convert to HSV for color enhancement
+    hsv = cv2.cvtColor(smooth, cv2.COLOR_BGR2HSV)
+
+    h, s, v = cv2.split(hsv)
+
+    # Increase color saturation
+    s = cv2.convertScaleAbs(s, alpha=1.25, beta=10)
+
+    # Slightly brighten the image
+    v = cv2.convertScaleAbs(v, alpha=1.08, beta=8)
+
+    # Combine channels
+    enhanced = cv2.merge((h, s, v))
+
+    # Convert back to BGR
+    result = cv2.cvtColor(enhanced, cv2.COLOR_HSV2BGR)
+
+    return result
+
 
 
 
